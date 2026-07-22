@@ -1,7 +1,6 @@
-import express from "express";
-import userModel from "../models/user.model.js";
+import User from "../models/user.models.js";
 import bcrypt from "bcryptjs";
-
+import gentoken from "../config/token.js";
 
  export const signUp = async (req, res) => {
     try {
