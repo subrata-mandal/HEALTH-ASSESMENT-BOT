@@ -1,20 +1,19 @@
-import e from "express";
 import jwt from "jsonwebtoken";
 
 const isAuth = async (req, res, next) => {
     try {
-        const token = req.cookies.token
+        const token = req.cookies.token;
         if (!token) {
-            return res.status(400).json({ message: "token not found" });
+            return res.status(401).json({ message: "Authentication required" });
         }
-        const verifiToken = await jwt.verify(token, process.env.JWT_SECRET);
-        req.userId = verifiToken.userId;
+        const verifiedToken = jwt.verify(token, process.env.JWT_SECRET);
+        req.userId = verifiedToken.userId;
 
-        next();
+        return next();
 
 
     } catch (error) {
-        return res.status(500).json({ message: "Internal server error", error: error.message });
+        return res.status(401).json({ message: "Invalid or expired token" });
     }
 }
 
